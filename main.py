@@ -7,7 +7,13 @@ TEXT = (
     "weeks, shaking weekly. Patch-test; never use undiluted oils."
 )
 
+GATE_MIN = 1
+GATE_MAX = 280
+
+
 def main():
+    if not GATE_MIN <= len(TEXT) <= GATE_MAX:
+        raise SystemExit("entry outside 1-280 char gate: %d" % len(TEXT))
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(TEXT + "\n")
